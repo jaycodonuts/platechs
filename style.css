@@ -1,0 +1,234 @@
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	--pink-100: #fff1f6;
+	--pink-200: #ffd6e7;
+	--pink-300: #ffb7d1;
+	--pink-400: #ff8db6;
+	--pink-500: #ff6fa6;
+	--rose-600: #e64c7f;
+	--text: #5b2b3a;
+	--cream: #fff8fb;
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	font-family: "Quicksand", sans-serif;
+	font-weight: 500;
+	color: var(--text);
+	background: radial-gradient(circle at top, var(--pink-100), var(--cream));
+	overflow-x: hidden;
+}
+
+.title-font {
+	font-family: "Pacifico", cursive;
+	color: var(--rose-600);
+}
+
+.question-title {
+	font-family: "Pacifico", cursive;
+	color: var(--rose-600);
+	font-weight: 400;
+}
+
+.invite-card {
+	border: none;
+	background: #ffffffee;
+	border-radius: 28px;
+}
+
+.message {
+	max-width: 680px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.info-box {
+	background: var(--pink-100);
+	border: 1px solid var(--pink-200);
+	border-radius: 16px;
+	padding: 12px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.info-box .label {
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+	font-size: 0.75rem;
+	color: #9c506b;
+}
+
+.info-box .value {
+	font-weight: 600;
+}
+
+
+.bg-slideshow {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.bg-slideshow::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(255, 241, 246, 0.8), rgba(255, 248, 251, 0.95));
+}
+
+.bg-slideshow .slide {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+	opacity: 0;
+	animation: slideShow 18s ease-in-out infinite;
+	transform: scale(1.05);
+}
+
+.bg-slideshow .slide-1 {
+	background-image: url("images/jo.jpg");
+	animation-delay: 0s;
+}
+
+.bg-slideshow .slide-2 {
+	background-image: url("images/jow.jpg");
+	animation-delay: 6s;
+}
+
+.bg-slideshow .slide-3 {
+	background-image: url("images/joh.jpg");
+	animation-delay: 12s;
+}
+
+.btn-yes {
+	background: var(--pink-500);
+	border: none;
+	color: white;
+	font-family: "Montserrat Alternates", sans-serif;
+	font-weight: 700;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	box-shadow: 0 10px 20px rgba(255, 111, 166, 0.3);
+}
+
+.btn-yes:hover {
+	transform: translateY(-2px) scale(1.02);
+}
+
+.btn-no {
+	background: #ffffff;
+	color: var(--rose-600);
+	border: 2px solid var(--pink-400);
+	font-family: "Montserrat Alternates", sans-serif;
+	font-weight: 600;
+	transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-no:hover {
+	border-color: var(--rose-600);
+	transform: translateY(-2px);
+}
+
+.fade-in {
+	animation: fadeInUp 0.9s ease both;
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.bg-hearts {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 0;
+}
+
+.bg-hearts span {
+	position: absolute;
+	color: var(--pink-300);
+	font-size: 24px;
+	animation: floatUp 10s linear infinite;
+	opacity: 0.45;
+}
+
+.bg-hearts span:nth-child(1) {
+	left: 8%;
+	animation-delay: 0s;
+	font-size: 22px;
+}
+
+.bg-hearts span:nth-child(2) {
+	left: 25%;
+	animation-delay: 2s;
+	font-size: 30px;
+}
+
+.bg-hearts span:nth-child(3) {
+	left: 55%;
+	animation-delay: 4s;
+	font-size: 26px;
+}
+
+.bg-hearts span:nth-child(4) {
+	left: 72%;
+	animation-delay: 1s;
+	font-size: 20px;
+}
+
+.bg-hearts span:nth-child(5) {
+	left: 88%;
+	animation-delay: 3s;
+	font-size: 28px;
+}
+
+@keyframes floatUp {
+	from {
+		transform: translateY(100vh) translateX(0);
+	}
+	to {
+		transform: translateY(-20vh) translateX(20px);
+	}
+}
+
+@keyframes slideShow {
+	0% {
+		opacity: 0;
+	}
+	10% {
+		opacity: 1;
+	}
+	30% {
+		opacity: 1;
+	}
+	40% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.card,
+.modal-content {
+	z-index: 2;
+}
+
+.modal-content {
+	border-radius: 20px;
+}
+
